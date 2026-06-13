@@ -82,12 +82,11 @@ public class testAuto {
 		System.out.println(driver.findElements(By.xpath("//*[contains(text(),'SpiceJet')]")).size());
 		
 	    //Select Flight 
-		driver.findElement(By.xpath("//input[@type='radio' and contains(@value,'BLRBOMSG269SA20260615_SGAPI')]")).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@type='radio' and contains(@value,'BLRBOMSG269SA20260615_SGAPI')]"))).click();
 		
 		//Select Return Flight
-		driver.findElement(By.xpath("//input[@type='radio' and contains(@value,'BOMBLRSG559SA20260620_SGAPI')]")).click();
-		Thread.sleep(2000);
-		
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@type='radio' and contains(@value,'BOMBLRSG559SA20260620_SGAPI')]"))).click();
+
 		//View Fare Result
 		driver.findElement(By.xpath("//button[normalize-space()='View Fares']")).click();
 		Thread.sleep(2000);
